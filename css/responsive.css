@@ -1,0 +1,139 @@
+/**
+ * responsive.css
+ * Mobile-First Responsive Rules based on Natsinee-Design.md §9
+ * Modern Blue styling with polished Tablet (>= 640px) and Desktop (>= 1024px) layouts
+ */
+
+/* ==========================================================================
+   Base: Smartphone (Default < 640px)
+   ========================================================================== */
+/* Handled by style.css & components.css: 1 Column, Bottom Navigation */
+
+/* ==========================================================================
+   Tablet (>= 640px)
+   ========================================================================== */
+@media (min-width: 640px) {
+  :root {
+    --app-max-width: 640px;
+  }
+
+  .grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .grid-3-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  /* Make forms and card actions more spacious */
+  .modal-sheet {
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ==========================================================================
+   Desktop (>= 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  body {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  /* When device frame preview is turned OFF (Full Screen Mode) */
+  .app-container.full-screen-mode {
+    max-width: 1060px;
+    border-radius: var(--radius-xl);
+    min-height: 85vh;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    margin: 0 auto;
+    box-shadow: 0 20px 50px -10px rgba(37, 99, 235, 0.18), 0 0 0 1px rgba(37, 99, 235, 0.08);
+  }
+
+  /* Centered Modal on Desktop with Spring Pop Animation */
+  .modal-overlay {
+    align-items: center;
+  }
+
+  .modal-sheet {
+    width: 90%;
+    max-width: 540px;
+    border-radius: 24px;
+    transform: scale(0.92);
+    opacity: 0;
+    transition: transform 0.3s var(--ease-spring), opacity 0.25s ease;
+  }
+
+  .modal-overlay.active .modal-sheet {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .modal-sheet-handle {
+    display: none;
+  }
+
+  .app-container.full-screen-mode .app-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: var(--spacing-lg) 32px;
+  }
+
+  .app-container.full-screen-mode .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .app-container.full-screen-mode .grid-desktop-split {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   Mobile Device Preview Framing (When testing in mobile shell mode)
+   ========================================================================== */
+.device-frame-wrapper {
+  margin: 16px auto;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  border-radius: 36px;
+  border: 10px solid #0F172A;
+  overflow: hidden;
+  position: relative;
+  background-color: #000000;
+}
+
+.device-frame-wrapper .app-container {
+  border-radius: 26px;
+  min-height: 750px;
+  height: 800px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+/* Print Optimization */
+@media print {
+  .demo-control-bar,
+  .simulation-disclaimer-banner,
+  .bottom-nav,
+  #toast-container {
+    display: none !important;
+  }
+
+  .app-container {
+    box-shadow: none;
+    max-width: 100%;
+  }
+}

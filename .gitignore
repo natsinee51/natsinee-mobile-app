@@ -1,0 +1,15 @@
+# Archives
+*.zip
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE directories
+.vscode/
+.idea/
+
+# Logs and environment files
+*.log
+.env
